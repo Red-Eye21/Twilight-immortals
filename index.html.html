@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilight Immortals Place</title>
+    <meta name="theme-color" content="#0b1021">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        midnight: '#090714',
+                        ice: '#a5b4fc'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-base: #060913;
+            --bg-grad-1: rgba(56, 189, 248, 0.22);
+            --bg-grad-2: rgba(139, 92, 246, 0.20);
+            --bg-grad-3: #0b1224;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --panel-bg: rgba(13, 19, 36, 0.78);
+            --panel-border: rgba(148, 163, 184, 0.16);
+        }
+        body[data-theme="twilight-cyan"] {
+            --bg-base: #060913;
+            --bg-grad-1: rgba(56, 189, 248, 0.24);
+            --bg-grad-2: rgba(99, 102, 241, 0.22);
+            --bg-grad-3: #0b132b;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --panel-bg: rgba(12, 18, 36, 0.80);
+            --panel-border: rgba(56, 189, 248, 0.22);
+        }
+        body[data-theme="crimson-gold"] {
+            --bg-base: #09070d;
+            --bg-grad-1: rgba(244, 63, 94, 0.22);
+            --bg-grad-2: rgba(245, 158, 11, 0.18);
+            --bg-grad-3: #130c18;
+            --accent-primary: #fbbf24;
+            --accent-secondary: #fb7185;
+            --panel-bg: rgba(18, 13, 24, 0.80);
+            --panel-border: rgba(251, 191, 36, 0.22);
+        }
+        body[data-theme="royal-violet"] {
+            --bg-base: #070612;
+            --bg-grad-1: rgba(168, 85, 247, 0.24);
+            --bg-grad-2: rgba(236, 72, 153, 0.18);
+            --bg-grad-3: #110d26;
+            --accent-primary: #c084fc;
+            --accent-secondary: #f472b6;
+            --panel-bg: rgba(16, 13, 34, 0.80);
+            --panel-border: rgba(192, 132, 252, 0.24);
+        }
+        body[data-theme="emerald-blade"] {
+            --bg-base: #050d0c;
+            --bg-grad-1: rgba(16, 185, 129, 0.22);
+            --bg-grad-2: rgba(6, 182, 212, 0.18);
+            --bg-grad-3: #091a18;
+            --accent-primary: #34d399;
+            --accent-secondary: #22d3ee;
+            --panel-bg: rgba(10, 24, 22, 0.80);
+            --panel-border: rgba(52, 211, 153, 0.22);
+        }
+        body[data-theme="sunset-ember"] {
+            --bg-base: #0c0706;
+            --bg-grad-1: rgba(249, 115, 22, 0.24);
+            --bg-grad-2: rgba(239, 68, 68, 0.18);
+            --bg-grad-3: #1a0f0c;
+            --accent-primary: #fb923c;
+            --accent-secondary: #f87171;
+            --panel-bg: rgba(24, 15, 12, 0.80);
+            --panel-border: rgba(251, 146, 60, 0.22);
+        }
+        body {
+            background-color: var(--bg-base);
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.45s ease;
+        }
+        .cosmic-backdrop {
+            background:
+                radial-gradient(ellipse 75% 50% at 15% -5%, var(--bg-grad-1) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 45% at 88% 10%, var(--bg-grad-2) 0%, transparent 65%),
+                radial-gradient(ellipse 80% 50% at 50% 105%, var(--bg-grad-1) 0%, transparent 70%),
+                linear-gradient(180deg, var(--bg-base) 0%, var(--bg-grad-3) 50%, var(--bg-base) 100%);
+            transition: background 0.45s ease;
+        }
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.75);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+        .warrior-crest-ring {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 1.5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--panel-border);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body data-theme="twilight-cyan" class="min-h-screen pb-24 sm:pb-12 relative selection:bg-cyan-500/30 selection:text-cyan-100">
+
+    <!-- Clean Aurora & Obsidian Backdrop -->
+    <div id="dynamic-backdrop" class="fixed inset-0 -z-20 cosmic-backdrop pointer-events-none"></div>
+    <div id="wallpaper-layer" class="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat transition-opacity duration-500 opacity-45 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar (With Top-Left Warrior Logo & Title) -->
+    <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+            <!-- Top-Left Warrior Logo & Brand -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                <div class="warrior-crest-ring rounded-xl shadow-md shadow-cyan-500/20 shrink-0 group-hover:scale-105 transition-transform">
+                    <div id="nav-emblem-wrap" class="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] bg-[#080d1a] flex items-center justify-center overflow-hidden"></div>
+                </div>
+                <div class="min-w-0">
+                    <div id="nav-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Twilight Immortals Place</div>
+                    <div class="hidden sm:block text-[10px] font-medium text-slate-400 tracking-wide">Immortal Command Vault</div>
+                </div>
+            </a>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="cycleColorTheme()" title="Switch Background & Accent Theme" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-cyan-300 transition-colors">
+                    <i class="fa-solid fa-palette"></i>
+                </button>
+                <button onclick="openGlobalSearch()" title="Global Search (Ctrl+K)" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 hover:text-white flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-cyan-300"></i>
+                    <span class="hidden sm:inline">Search</span>
+                    <kbd class="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/10">Ctrl+K</kbd>
+                </button>
+                <button onclick="triggerInstallApp()" title="Install as App" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 hover:text-cyan-300 transition-colors">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </button>
+                <button onclick="openSyncModal()" title="Sync PC & Mobile" class="p-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-xs text-cyan-200 transition-colors">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </button>
+                <button onclick="openProfileModal()" title="Customize Hub" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 hover:text-white transition-colors">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 space-y-6 sm:space-y-8">
+
+        <!-- Hero Welcome Card -->
+        <section class="glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gradient-to-br from-amber-500/15 via-rose-500/15 to-violet-600/15 blur-2xl pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                    <div class="relative shrink-0">
+                        <div class="warrior-crest-ring rounded-2xl shadow-lg shadow-rose-500/25">
+                            <div id="hero-emblem-wrap" class="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] bg-[#120b24] flex items-center justify-center overflow-hidden"></div>
+                        </div>
+                        <label title="Upload Custom Emblem" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 flex items-center justify-center cursor-pointer shadow hover:brightness-110 transition-all">
+                            <i class="fa-solid fa-camera text-[10px]"></i>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleEmblemUpload(event)">
+                        </label>
+                    </div>
+                    <div>
+                        <p id="greeting-text" class="text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-300 to-rose-400 bg-clip-text text-transparent">Welcome Warrior</p>
+                        <h1 id="hero-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">Twilight Immortals Place</h1>
+                        <p id="hero-subtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5">Your private fortress for accounts, passkeys, documents & quick notes.</p>
+                    </div>
+                </div>
+
+                <div class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 border-amber-500/15 pt-3 sm:pt-0 gap-2">
+                    <div class="text-left sm:text-right">
+                        <div id="live-clock" class="text-lg sm:text-2xl font-extrabold bg-gradient-to-r from-amber-200 to-rose-200 bg-clip-text text-transparent tabular-nums tracking-tight">--:--:--</div>
+                        <div id="live-date" class="text-[11px] text-slate-300">Loading date...</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                        <!-- Direct Color Swatches (Changes Both Background & Theme Colors Together) -->
+                        <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-black/40 border border-white/10" title="Switch Theme & Background Color">
+                            <button onclick="setColorTheme('twilight-cyan')" title="Twilight Cyan" class="w-4 h-4 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 ring-1 ring-white/40 hover:scale-110 transition-transform"></button>
+                            <button onclick="setColorTheme('crimson-gold')" title="Crimson Gold" class="w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-amber-400 ring-1 ring-white/40 hover:scale-110 transition-transform"></button>
+                            <button onclick="setColorTheme('royal-violet')" title="Royal Violet" class="w-4 h-4 rounded-full bg-gradient-to-br from-violet-500 to-pink-400 ring-1 ring-white/40 hover:scale-110 transition-transform"></button>
+                            <button onclick="setColorTheme('emerald-blade')" title="Emerald Blade" class="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-500 to-teal-300 ring-1 ring-white/40 hover:scale-110 transition-transform"></button>
+                            <button onclick="setColorTheme('sunset-ember')" title="Sunset Ember" class="w-4 h-4 rounded-full bg-gradient-to-br from-orange-500 to-red-500 ring-1 ring-white/40 hover:scale-110 transition-transform"></button>
+                            <label title="Pick Any Custom Background Color" class="w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 text-[9px] text-white flex items-center justify-center cursor-pointer ml-0.5">
+                                <i class="fa-solid fa-eye-dropper"></i>
+                                <input id="custom-bg-picker" type="color" value="#060913" oninput="applyCustomBgColor(this.value)" class="sr-only">
+                            </label>
+                        </div>
+                        <label class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-white cursor-pointer flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Wallpaper</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
+                        </label>
+                        <button id="reset-bg-btn" onclick="resetWallpaper()" class="hidden px-2 py-1 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/35 text-[11px] text-rose-100 transition-colors">
+                            Reset BG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Color Summary Strip -->
+        <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <a href="#section-vault" class="glass-panel rounded-2xl p-3 sm:p-3.5 hover:border-rose-400/50 transition-all flex items-center justify-between bg-gradient-to-br from-rose-500/10 to-transparent">
+                <div>
+                    <div class="text-[11px] text-rose-200 font-semibold">Saved Logins</div>
+                    <div id="stat-logins" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</div>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/25 to-amber-500/20 text-rose-300 border border-rose-400/30 flex items-center justify-center"><i class="fa-solid fa-shield-halved text-sm"></i></div>
+            </a>
+            <a href="#section-docs" class="glass-panel rounded-2xl p-3 sm:p-3.5 hover:border-violet-400/50 transition-all flex items-center justify-between bg-gradient-to-br from-violet-500/10 to-transparent">
+                <div>
+                    <div class="text-[11px] text-violet-200 font-semibold">Pinned Docs</div>
+                    <div id="stat-pinned-docs" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</div>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-500/20 text-violet-300 border border-violet-400/30 flex items-center justify-center"><i class="fa-solid fa-thumbtack text-sm"></i></div>
+            </a>
+            <a href="#section-links" class="glass-panel rounded-2xl p-3 sm:p-3.5 hover:border-amber-400/50 transition-all flex items-center justify-between bg-gradient-to-br from-amber-500/10 to-transparent">
+                <div>
+                    <div class="text-[11px] text-amber-200 font-semibold">Quick Links</div>
+                    <div id="stat-links" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</div>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/25 to-emerald-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center"><i class="fa-solid fa-compass text-sm"></i></div>
+            </a>
+        </section>
+
+        <!-- Quick Links -->
+        <section id="section-links" class="space-y-3 scroll-mt-20">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-amber-500/25 to-orange-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-compass"></i></span>
+                    Quick Links
+                </h2>
+                <button onclick="openShortcutModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 border border-amber-400/35 text-xs font-semibold text-amber-200 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-plus"></i> Add Link
+                </button>
+            </div>
+            <div id="shortcuts-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
+        </section>
+
+        <!-- Saved Accounts, Passwords, 10-Passkey Storage & Optional DOB -->
+        <section id="section-vault" class="space-y-3 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-500/25 to-amber-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center text-xs"><i class="fa-solid fa-shield-halved"></i></span>
+                    Saved Accounts & Passwords
+                </h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative flex-1 sm:w-52">
+                        <i class="fa-solid fa-magnifying-glass text-xs text-amber-300/80 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input id="vault-search" type="text" oninput="renderVault()" placeholder="Search logins..." class="w-full pl-8 pr-3 py-1.5 rounded-xl glass-panel text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <button id="toggle-all-pw-btn" onclick="toggleAllPasswords()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-400/20 text-xs text-slate-200 hover:text-white flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-eye text-amber-300"></i><span>Show All</span>
+                    </button>
+                    <button onclick="openVaultModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:brightness-110 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-lg shadow-rose-500/25 transition-all">
+                        <i class="fa-solid fa-plus"></i> Add Login
+                    </button>
+                </div>
+            </div>
+
+            <div id="vault-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar"></div>
+            <div id="vault-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- Documents & Attachments (Up to 25 MB) -->
+        <section id="section-docs" class="space-y-3 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/20 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs"><i class="fa-solid fa-folder-open"></i></span>
+                    Documents & Attachments
+                </h2>
+                <button onclick="openProjectModal()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-500/25 to-fuchsia-500/25 hover:from-violet-500/35 hover:to-fuchsia-500/35 border border-violet-400/35 text-xs font-semibold text-violet-200 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-plus"></i> Add Document
+                </button>
+            </div>
+
+            <div id="doc-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar"></div>
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </section>
+
+        <!-- Multi-Tab Quick Notes -->
+        <section id="section-notes" class="space-y-3 scroll-mt-20">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs"><i class="fa-solid fa-note-sticky"></i></span>
+                        Quick Notes
+                    </h2>
+                    <div id="note-tabs-bar" class="flex items-center gap-1 bg-[#120b24]/90 p-1 rounded-xl border border-emerald-500/20"></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="insertNoteTimestamp()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-emerald-400/25 text-xs text-slate-200 hover:text-white flex items-center gap-1.5 transition-colors">
+                        <i class="fa-regular fa-clock text-emerald-300"></i> Timestamp
+                    </button>
+                    <button onclick="copyNotes()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 hover:text-white flex items-center gap-1.5 transition-colors">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+                <textarea id="notes-textarea" rows="5" oninput="handleNoteInput()" placeholder="Write daily reminders, lists, or paste links here..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none resize-y leading-relaxed"></textarea>
+                <div id="note-detected-links" class="flex flex-wrap gap-1.5 empty:hidden pt-2 border-t border-white/10"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-3.5 sm:px-6 mt-10 pt-6 border-t border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+        <div>Twilight Immortals Place • Warrior Command Vault</div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openSyncModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/30 hover:to-rose-500/30 border border-amber-400/30 text-amber-200 font-medium transition-colors">
+                <i class="fa-solid fa-qrcode mr-1"></i> Link Mobile / Sync Code
+            </button>
+            <button onclick="exportBackup()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors">
+                <i class="fa-solid fa-download mr-1"></i> Export JSON
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white cursor-pointer transition-colors">
+                <i class="fa-solid fa-upload mr-1"></i> Import JSON
+                <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
+            </label>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b0718]/95 backdrop-blur-xl border-t border-amber-500/20 px-2 py-1.5 flex items-center justify-around">
+        <a href="#section-links" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-amber-200/80 hover:text-amber-300 py-1 px-2">
+            <i class="fa-solid fa-compass text-sm"></i><span>Links</span>
+        </a>
+        <a href="#section-vault" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-rose-200/80 hover:text-rose-300 py-1 px-2">
+            <i class="fa-solid fa-shield-halved text-sm"></i><span>Passwords</span>
+        </a>
+        <a href="#section-docs" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-violet-200/80 hover:text-violet-300 py-1 px-2">
+            <i class="fa-solid fa-folder-open text-sm"></i><span>Docs</span>
+        </a>
+        <a href="#section-notes" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-emerald-200/80 hover:text-emerald-300 py-1 px-2">
+            <i class="fa-solid fa-note-sticky text-sm"></i><span>Notes</span>
+        </a>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="hidden fixed bottom-16 sm:bottom-6 right-4 z-30 w-10 h-10 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 shadow-lg shadow-rose-500/30 flex items-center justify-center hover:brightness-110 transition-all">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- Modals -->
+    <div id="vault-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3.5 overflow-y-auto">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="vault-modal-title" class="text-base sm:text-lg font-bold text-white">Add Account Login</h3>
+                <button onclick="closeModal('vault-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveVaultEntry(event)" class="space-y-3.5">
+                <input type="hidden" id="vault-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Service / App Name *</label>
+                        <input id="vault-service" type="text" required placeholder="e.g., Google / Gmail" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Category</label>
+                        <select id="vault-category" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="Personal">Personal</option>
+                            <option value="Social">Social</option>
+                            <option value="Work & Study">Work & Study</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="Banking">Banking</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Username / Email *</label>
+                        <input id="vault-username" type="text" required placeholder="you@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Password *</label>
+                        <input id="vault-password" type="text" required placeholder="••••••••••••" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Date of Birth / DOB (Optional)</label>
+                        <input id="vault-dob" type="text" placeholder="e.g., 15 Aug 1998 (for Gmail recovery)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-ice mb-1">Login Website URL (Optional)</label>
+                        <input id="vault-url" type="text" placeholder="https://accounts.google.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Passkeys / 2FA / All 10 Google Backup Codes (Optional)</label>
+                    <textarea id="vault-passkey" rows="3" placeholder="Paste all 10 Google backup passkeys or 2FA keys here (one per line)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs font-mono text-cyan-200 focus:outline-none focus:border-cyan-400 resize-y"></textarea>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-medium text-ice">Messages, Security Q&A & Extra Details</label>
+                        <span id="vault-notes-counter" class="text-[10px] text-cyan-300/80">0 words • 0 chars (10,000+ words supported)</span>
+                    </div>
+                    <textarea id="vault-notes" rows="4" oninput="updateVaultNotesCounter()" placeholder="Save recovery emails, phone numbers, security questions, or long notes..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400 resize-y"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('vault-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-ice">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">Save Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="project-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3.5 overflow-y-auto">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="project-modal-title" class="text-base sm:text-lg font-bold text-white">Add Document / Attachment</h3>
+                <button onclick="closeModal('project-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveProject(event)" class="space-y-3.5">
+                <input type="hidden" id="proj-id">
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Document Title *</label>
+                    <input id="proj-title" type="text" required placeholder="e.g., Passport Scan, College ID" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-purple-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Folder / Category</label>
+                    <select id="proj-category" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-purple-400">
+                        <option value="IDs & Cards">IDs & Cards</option>
+                        <option value="Study & Work">Study & Work</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Details / Notes</label>
+                    <textarea id="proj-desc" rows="3" placeholder="ID number, reference details, or summary..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-purple-400 resize-y"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Attach File or Image (Up to 25 MB)</label>
+                    <input id="proj-file" type="file" onchange="handleDocFileSelect(event)" class="w-full text-xs text-ice file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-500/20 file:text-purple-200 hover:file:bg-purple-500/30">
+                    <p id="proj-file-status" class="text-[11px] text-purple-300 mt-1"></p>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('project-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-ice">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold">Save Document</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="shortcut-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3.5">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-sm p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-white">Add Quick Link</h3>
+                <button onclick="closeModal('shortcut-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveShortcut(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Site Name *</label>
+                    <input id="sc-name" type="text" required placeholder="e.g., Gmail, YouTube, GitHub" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">URL *</label>
+                    <input id="sc-url" type="text" required placeholder="https://mail.google.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Icon</label>
+                    <select id="sc-icon" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                        <option value="fa-globe">Globe / Web</option>
+                        <option value="fa-envelope">Email / Gmail</option>
+                        <option value="fa-play">YouTube / Media</option>
+                        <option value="fa-code">Code / GitHub</option>
+                        <option value="fa-cloud">Drive / Cloud</option>
+                        <option value="fa-graduation-cap">Study / Portal</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('shortcut-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-ice">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Add Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="search-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-start justify-center p-3.5 pt-16 sm:pt-24">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="p-3.5 border-b border-white/10 flex items-center gap-2.5">
+                <i class="fa-solid fa-magnifying-glass text-cyan-300 text-sm"></i>
+                <input id="global-search-input" type="text" oninput="runGlobalSearch()" placeholder="Search logins, passkeys, documents, links, or notes..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none">
+                <button onclick="closeModal('search-modal')" class="text-xs text-ice hover:text-white px-2 py-1 rounded-lg bg-white/5">ESC</button>
+            </div>
+            <div id="global-search-results" class="max-h-80 overflow-y-auto p-3 space-y-2 custom-scrollbar"></div>
+        </div>
+    </div>
+
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3.5 overflow-y-auto">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl my-auto space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-cyan-300"></i> PC & Mobile Live Sync
+                </h3>
+                <button onclick="closeModal('sync-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-ice leading-relaxed">
+                Use your <strong class="text-white">Personal Sync Code</strong> below on both your PC and mobile browser to keep all your accounts, passkeys, documents, and notes synced in real time.
+            </p>
+            <div class="bg-white p-3 rounded-2xl w-36 h-36 mx-auto flex items-center justify-center shadow-inner">
+                <img id="sync-qr-img" src="" alt="Sync QR Code" class="w-full h-full object-contain">
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-ice mb-1">Your Active Sync Code</label>
+                <div class="flex gap-2">
+                    <input id="sync-code-display" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-mono text-cyan-300">
+                    <button onclick="copySyncCode()" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold shrink-0">Copy</button>
+                </div>
+            </div>
+            <div class="pt-2 border-t border-white/10">
+                <label class="block text-xs font-medium text-ice mb-1">Connect Another Device (Paste Sync Code)</label>
+                <div class="flex gap-2">
+                    <input id="sync-code-input" type="text" placeholder="Paste sync code from PC..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-cyan-400">
+                    <button onclick="connectSyncCode()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shrink-0">Connect</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-3.5">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-md p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-white">Customize Hub</h3>
+                <button onclick="closeModal('profile-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveProfile(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Hub Title</label>
+                    <input id="prof-title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ice mb-1">Subtitle / Tagline</label>
+                    <input id="prof-subtitle" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-ice">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-3.5">
+        <div class="bg-[#0f172a] border border-white/15 rounded-3xl w-full max-w-2xl p-4 sm:p-5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 id="preview-modal-title" class="text-sm sm:text-base font-bold text-white truncate pr-3">Attachment Preview</h3>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="preview-download-btn" href="#" download="attachment" class="px-3 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-semibold">
+                        <i class="fa-solid fa-download mr-1"></i> Download
+                    </a>
+                    <button onclick="closeModal('preview-modal')" class="p-1.5 rounded-xl text-ice hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div id="preview-modal-body" class="max-h-[70vh] overflow-auto flex items-center justify-center bg-slate-950/80 rounded-2xl p-3 border border-white/10"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="px-4 py-2 rounded-2xl bg-slate-900/95 border border-cyan-400/40 text-xs font-semibold text-white shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-cyan-400"></i>
+            <span id="toast-text">Saved</span>
+        </div>
+    </div>
+
+    <!-- Optional Firebase Cloud Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db = null;
+        let auth = null;
+        let unsubscribeSync = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'twilight-immortals-hub';
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                window.startFirestoreListener = (syncCode) => {
+                    if (!db || !auth?.currentUser || !syncCode) return;
+                    if (unsubscribeSync) unsubscribeSync();
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_sync', syncCode);
+                    unsubscribeSync = onSnapshot(docRef, (snap) => {
+                        if (snap.exists() && typeof window.applyRemoteCloudState === 'function') {
+                            window.applyRemoteCloudState(snap.data());
+                        }
+                    }, (err) => {
+                        console.debug('Sync listener paused:', err?.message);
+                    });
+                };
+
+                window.pushStateToCloud = async (syncCode, payload) => {
+                    if (!db || !auth?.currentUser || !syncCode) return;
+                    try {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'hub_sync', syncCode);
+                        await setDoc(docRef, { ...payload, updatedAt: Date.now() }, { merge: true });
+                    } catch (e) {
+                        console.debug('Cloud push skipped:', e?.message);
+                    }
+                };
+
+                const currentCode = window.getSyncCode ? window.getSyncCode() : '';
+                if (currentCode) window.startFirestoreListener(currentCode);
+            } catch (err) {
+                console.debug('Running in offline local mode.');
+            }
+        }
+
+        initCloudSync();
+    </script>
+
+    <!-- Main Script -->
+    <script>
+        const STORAGE_KEY = 'twilight_immortals_hub_v3';
+        const SYNC_CODE_KEY = 'twilight_immortals_sync_code';
+        const IDB_NAME = 'TwilightImmortalsAttachmentsDB';
+        const IDB_STORE = 'attachments';
+
+        let activeVaultCategory = 'All';
+        let activeDocCategory = 'All';
+        let showAllPasswords = false;
+        let revealedAccountIds = new Set();
+        let pendingAttachment = null;
+        let deferredInstallPrompt = null;
+        let lastRemoteTimestamp = 0;
+
+        const DEFAULT_DATA = {
+            profile: {
+                title: 'Twilight Immortals Place',
+                subtitle: 'Your private fortress for accounts, passkeys, documents & quick notes.',
+                emblem: '',
+                wallpaper: '',
+                theme: 'twilight-cyan'
+            },
+            shortcuts: [
+                { id: 'sc-1', name: 'Gmail', url: 'https://mail.google.com', icon: 'fa-envelope' },
+                { id: 'sc-2', name: 'Google Drive', url: 'https://drive.google.com', icon: 'fa-cloud' },
+                { id: 'sc-3', name: 'YouTube', url: 'https://youtube.com', icon: 'fa-play' },
+                { id: 'sc-4', name: 'GitHub', url: 'https://github.com', icon: 'fa-code' }
+            ],
+            vaultEntries: [
+                {
+                    id: 'acc-1',
+                    service: 'Google Account (Example)',
+                    category: 'Personal',
+                    username: 'yourname@gmail.com',
+                    password: 'MyStrongPassword@2026',
+                    dob: '15 Aug 1998',
+                    url: 'https://accounts.google.com',
+                    passkey: '1122 3344\n5566 7788\n9900 1122',
+                    notes: 'Recovery email: backup@gmail.com\nPhone: +91 98765 43210',
+                    pinned: true
+                }
+            ],
+            documents: [
+                {
+                    id: 'doc-1',
+                    title: 'Passport & National ID',
+                    category: 'IDs & Cards',
+                    description: 'Scanned copy and reference details for quick travel or verification.',
+                    pinned: true
+                }
+            ],
+            noteTabs: {
+                Personal: 'Welcome to Twilight Immortals Place!\nKeep daily reminders, important numbers, or quick links here.',
+                Work: '',
+                Ideas: ''
+            },
+            activeNoteTab: 'Personal'
+        };
+
+        let appState = loadInitialState();
+
+        function loadInitialState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_DATA),
+                    ...parsed,
+                    profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+                    noteTabs: { ...DEFAULT_DATA.noteTabs, ...(parsed.noteTabs || {}) }
+                };
+            } catch (e) {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveState(skipCloud = false) {
+            try {
+                const lightweightDocs = (appState.documents || []).map(d => {
+                    if (d.attachmentData && d.attachmentData.length > 350000) {
+                        return { ...d, attachmentData: '' };
+                    }
+                    return d;
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, documents: lightweightDocs }));
+            } catch (e) {
+                console.warn('Local storage quota reached; heavy attachments remain in IndexedDB.');
+            }
+
+            if (!skipCloud && typeof window.pushStateToCloud === 'function') {
+                const code = getSyncCode();
+                if (code) {
+                    const cloudSafeDocs = (appState.documents || []).map(d => {
+                        if (d.attachmentData && d.attachmentData.length > 500000) {
+                            return { ...d, attachmentData: '' };
+                        }
+                        return d;
+                    });
+                    window.pushStateToCloud(code, { ...appState, documents: cloudSafeDocs });
+                }
+            }
+        }
+
+        window.applyRemoteCloudState = function(remoteData) {
+            if (!remoteData || (remoteData.updatedAt && remoteData.updatedAt <= lastRemoteTimestamp)) return;
+            lastRemoteTimestamp = remoteData.updatedAt || Date.now();
+            appState = {
+                ...appState,
+                ...remoteData,
+                profile: { ...appState.profile, ...(remoteData.profile || {}) },
+                noteTabs: { ...appState.noteTabs, ...(remoteData.noteTabs || {}) }
+            };
+            saveState(true);
+            renderAll();
+        };
+
+        function openAttachmentDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) return reject('No IndexedDB');
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveAttachmentToIDB(id, attachment) {
+            try {
+                const db = await openAttachmentDB();
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put({ id, ...attachment });
+            } catch (e) {}
+        }
+
+        async function deleteAttachmentFromIDB(id) {
+            try {
+                const db = await openAttachmentDB();
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).delete(id);
+            } catch (e) {}
+        }
+
+        async function hydrateAttachmentsFromIDB() {
+            try {
+                const db = await openAttachmentDB();
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).getAll();
+                req.onsuccess = () => {
+                    const items = req.result || [];
+                    if (!items.length) return;
+                    const map = new Map(items.map(i => [i.id, i]));
+                    let changed = false;
+                    appState.documents = (appState.documents || []).map(doc => {
+                        const stored = map.get(doc.id);
+                        if (stored && stored.data && !doc.attachmentData) {
+                            changed = true;
+                            return { ...doc, attachmentData: stored.data, attachmentName: stored.name || doc.attachmentName, attachmentType: stored.type || doc.attachmentType };
+                        }
+                        return doc;
+                    });
+                    if (changed) renderProjects();
+                };
+            } catch (e) {}
+        }
+
+        function getSyncCode() {
+            let code = localStorage.getItem(SYNC_CODE_KEY);
+            if (!code) {
+                code = 'TIP-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+                localStorage.setItem(SYNC_CODE_KEY, code);
+            }
+            return code;
+        }
+        window.getSyncCode = getSyncCode;
+
+        function openSyncModal() {
+            const code = getSyncCode();
+            const display = document.getElementById('sync-code-display');
+            const qrImg = document.getElementById('sync-qr-img');
+            if (display) display.value = code;
+            if (qrImg) {
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(code)}`;
+            }
+            openModal('sync-modal');
+        }
+
+        function copySyncCode() {
+            copyText(getSyncCode(), 'Sync Code copied!');
+        }
+
+        function connectSyncCode() {
+            const input = document.getElementById('sync-code-input');
+            const code = (input?.value || '').trim().toUpperCase();
+            if (!code) return showToast('Enter a valid Sync Code');
+            localStorage.setItem(SYNC_CODE_KEY, code);
+            if (typeof window.startFirestoreListener === 'function') {
+                window.startFirestoreListener(code);
+            }
+            openSyncModal();
+            showToast('Connected to Sync Code: ' + code);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function copyText(text, label = 'Copied to clipboard') {
+            if (!text) return;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(label);
+            } catch (e) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-text');
+            if (!banner || !textEl) return;
+            textEl.textContent = msg;
+            banner.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('opacity-0', 'translate-y-2');
+            }, 2400);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('live-clock');
+            const dateEl = document.getElementById('live-date');
+            const greetEl = document.getElementById('greeting-text');
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+            }
+            if (greetEl) {
+                const hr = now.getHours();
+                greetEl.textContent = hr < 12 ? 'Good Morning, Warrior' : hr < 18 ? 'Good Afternoon, Warrior' : 'Good Evening, Warrior';
+            }
+        }
+
+        function getWarriorCrestSVG(sizeClass = 'w-full h-full') {
+            return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="obsidianPlate" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="50%" stop-color="#0f172a"/>
+                        <stop offset="100%" stop-color="#020617"/>
+                    </linearGradient>
+                    <linearGradient id="warriorTrim" x1="18" y1="14" x2="102" y2="106" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#e0f2fe"/>
+                        <stop offset="45%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#818cf8"/>
+                    </linearGradient>
+                    <linearGradient id="warriorPlume" x1="45" y1="10" x2="75" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#f43f5e"/>
+                    </linearGradient>
+                </defs>
+                <!-- Outer Hexagonal Crest Frame -->
+                <path d="M60 10L100 32V76L60 110L20 76V32L60 10Z" fill="url(#obsidianPlate)" stroke="url(#warriorTrim)" stroke-width="4"/>
+                <!-- Inner Bevel Line -->
+                <path d="M60 18L92 36V72L60 100L28 72V36L60 18Z" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                <!-- Immortal Warrior Helmet Plume -->
+                <path d="M60 15C68 20 71 27 69 34H51C49 27 52 20 60 15Z" fill="url(#warriorPlume)"/>
+                <!-- Armored Spartan Helmet Brow & Cheek Guards -->
+                <path d="M37 46C37 35 47 28 60 28C73 28 83 35 83 46V68L67 84V60L60 66L53 60V84L37 68V46Z" fill="url(#warriorTrim)"/>
+                <!-- Sharp Glowing Visor Slits -->
+                <path d="M42 49L56 54V59L42 55V49Z" fill="#030712"/>
+                <path d="M78 49L64 54V59L78 55V49Z" fill="#030712"/>
+                <!-- Nasal Guard Highlight -->
+                <path d="M60 33V62" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        const COLOR_THEMES = [
+            { id: 'twilight-cyan', label: 'Twilight Cyan' },
+            { id: 'crimson-gold', label: 'Crimson Gold' },
+            { id: 'royal-violet', label: 'Royal Violet' },
+            { id: 'emerald-blade', label: 'Emerald Blade' },
+            { id: 'sunset-ember', label: 'Sunset Ember' }
+        ];
+
+        function setColorTheme(themeId) {
+            appState.profile.theme = themeId;
+            appState.profile.customBg = '';
+            saveState();
+            renderProfile();
+            const found = COLOR_THEMES.find(t => t.id === themeId);
+            if (found) showToast(`Background & theme: ${found.label}`);
+        }
+
+        function cycleColorTheme() {
+            const current = appState.profile?.theme || 'twilight-cyan';
+            const idx = COLOR_THEMES.findIndex(t => t.id === current);
+            const next = COLOR_THEMES[(idx + 1) % COLOR_THEMES.length];
+            setColorTheme(next.id);
+        }
+
+        function applyCustomBgColor(hex) {
+            if (!hex) return;
+            appState.profile.customBg = hex;
+            saveState();
+            renderProfile();
+        }
+
+        function renderProfile() {
+            const p = appState.profile || DEFAULT_DATA.profile;
+            const navTitle = document.getElementById('nav-title');
+            const heroTitle = document.getElementById('hero-title');
+            const heroSub = document.getElementById('hero-subtitle');
+            const navWrap = document.getElementById('nav-emblem-wrap');
+            const heroWrap = document.getElementById('hero-emblem-wrap');
+            const wpLayer = document.getElementById('wallpaper-layer');
+            const backdropEl = document.getElementById('dynamic-backdrop');
+            const resetBgBtn = document.getElementById('reset-bg-btn');
+
+            const activeTheme = p.theme || 'twilight-cyan';
+            document.body.setAttribute('data-theme', activeTheme);
+
+            if (p.customBg) {
+                document.body.style.backgroundColor = p.customBg;
+                if (backdropEl) {
+                    backdropEl.style.background = `radial-gradient(circle at 20% 15%, rgba(255,255,255,0.08) 0%, transparent 50%), linear-gradient(160deg, ${p.customBg} 0%, #07050f 100%)`;
+                }
+                if (resetBgBtn) resetBgBtn.classList.remove('hidden');
+            } else {
+                document.body.style.backgroundColor = '';
+                if (backdropEl) backdropEl.style.background = '';
+            }
+
+            if (navTitle) navTitle.textContent = p.title || 'Twilight Immortals Place';
+            if (heroTitle) heroTitle.textContent = p.title || 'Twilight Immortals Place';
+            if (heroSub) heroSub.textContent = p.subtitle || '';
+
+            const hasCustomEmblem = p.emblem && !p.emblem.includes('placehold.co');
+            if (navWrap) {
+                navWrap.innerHTML = hasCustomEmblem
+                    ? `<img src="${p.emblem}" alt="Warrior Emblem" class="w-full h-full object-cover">`
+                    : getWarriorCrestSVG('w-7 h-7 sm:w-8 sm:h-8');
+            }
+            if (heroWrap) {
+                heroWrap.innerHTML = hasCustomEmblem
+                    ? `<img src="${p.emblem}" alt="Warrior Emblem" class="w-full h-full object-cover">`
+                    : getWarriorCrestSVG('w-12 h-12 sm:w-14 sm:h-14');
+            }
+
+            if (wpLayer) {
+                if (p.wallpaper) {
+                    wpLayer.style.backgroundImage = `url('${p.wallpaper}')`;
+                    if (resetBgBtn) resetBgBtn.classList.remove('hidden');
+                } else {
+                    wpLayer.style.backgroundImage = 'none';
+                    if (!p.customBg && resetBgBtn) resetBgBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function openProfileModal() {
+            document.getElementById('prof-title').value = appState.profile?.title || '';
+            document.getElementById('prof-subtitle').value = appState.profile?.subtitle || '';
+            openModal('profile-modal');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            appState.profile.title = document.getElementById('prof-title').value.trim() || 'Twilight Immortals Place';
+            appState.profile.subtitle = document.getElementById('prof-subtitle').value.trim();
+            closeModal('profile-modal');
+            saveState();
+            renderProfile();
+            showToast('Hub customized');
+        }
+
+        function handleEmblemUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            compressImageFile(file, 256, 0.85, (dataUrl) => {
+                appState.profile.emblem = dataUrl;
+                saveState();
+                renderProfile();
+                showToast('Emblem updated');
+            });
+        }
+
+        function handleWallpaperUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            compressImageFile(file, 1600, 0.78, (dataUrl) => {
+                appState.profile.wallpaper = dataUrl;
+                saveState();
+                renderProfile();
+                showToast('Background wallpaper applied');
+            });
+        }
+
+        function resetWallpaper() {
+            appState.profile.wallpaper = '';
+            appState.profile.customBg = '';
+            saveState();
+            renderProfile();
+            showToast('Background reset to theme');
+        }
+
+        function compressImageFile(file, maxDim, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+                        else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderSummaryStrip() {
+            const loginsEl = document.getElementById('stat-logins');
+            const pinnedDocsEl = document.getElementById('stat-pinned-docs');
+            const linksEl = document.getElementById('stat-links');
+
+            if (loginsEl) loginsEl.textContent = (appState.vaultEntries || []).length;
+            if (pinnedDocsEl) pinnedDocsEl.textContent = (appState.documents || []).filter(d => d.pinned).length;
+            if (linksEl) linksEl.textContent = (appState.shortcuts || []).length;
+        }
+
+        function renderShortcuts() {
+            const grid = document.getElementById('shortcuts-grid');
+            if (!grid) return;
+            const list = appState.shortcuts || [];
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-ice glass-panel rounded-2xl">No quick links yet. Tap "Add Link" above.</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(sc => {
+                const href = sc.url.startsWith('http') ? sc.url : 'https://' + sc.url;
+                return `
+                <div class="group relative glass-panel hover:border-amber-400/40 rounded-2xl p-3 flex items-center gap-2.5 transition-all">
+                    <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${escapeHtml(sc.icon || 'fa-globe')} text-xs"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-white truncate">${escapeHtml(sc.name)}</span>
+                    </a>
+                    <button onclick="deleteShortcut('${sc.id}')" title="Remove" class="opacity-70 sm:opacity-0 group-hover:opacity-100 p-1 rounded-lg text-ice hover:text-rose-400 transition-opacity">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function openShortcutModal() {
+            document.getElementById('sc-name').value = '';
+            document.getElementById('sc-url').value = '';
+            openModal('shortcut-modal');
+        }
+
+        function saveShortcut(e) {
+            e.preventDefault();
+            const name = document.getElementById('sc-name').value.trim();
+            const url = document.getElementById('sc-url').value.trim();
+            const icon = document.getElementById('sc-icon').value;
+            if (!name || !url) return;
+            appState.shortcuts = [...(appState.shortcuts || []), { id: 'sc-' + Date.now(), name, url, icon }];
+            closeModal('shortcut-modal');
+            saveState();
+            renderShortcuts();
+            renderSummaryStrip();
+            showToast('Quick link added');
+        }
+
+        function deleteShortcut(id) {
+            appState.shortcuts = (appState.shortcuts || []).filter(s => s.id !== id);
+            saveState();
+            renderShortcuts();
+            renderSummaryStrip();
+        }
+
+        function renderVaultCategoryPills() {
+            const container = document.getElementById('vault-category-pills');
+            if (!container) return;
+            const cats = ['All', 'Personal', 'Social', 'Work & Study', 'Gaming', 'Banking'];
+            container.innerHTML = cats.map(cat => {
+                const active = activeVaultCategory === cat;
+                return `<button onclick="setVaultCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${active ? 'bg-cyan-500 text-slate-950 font-bold' : 'glass-panel text-ice hover:text-white'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function setVaultCategory(cat) {
+            activeVaultCategory = cat;
+            renderVaultCategoryPills();
+            renderVault();
+        }
+
+        function toggleAllPasswords() {
+            showAllPasswords = !showAllPasswords;
+            const btn = document.getElementById('toggle-all-pw-btn');
+            if (btn) {
+                btn.innerHTML = showAllPasswords
+                    ? `<i class="fa-solid fa-eye-slash text-cyan-300"></i><span>Hide All</span>`
+                    : `<i class="fa-solid fa-eye"></i><span>Show All</span>`;
+            }
+            renderVault();
+        }
+
+        function toggleSinglePassword(id) {
+            if (revealedAccountIds.has(id)) revealedAccountIds.delete(id);
+            else revealedAccountIds.add(id);
+            renderVault();
+        }
+
+        function updateVaultNotesCounter() {
+            const val = document.getElementById('vault-notes')?.value || '';
+            const chars = val.length;
+            const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+            const counter = document.getElementById('vault-notes-counter');
+            if (counter) {
+                counter.textContent = `${words.toLocaleString()} words • ${chars.toLocaleString()} chars (10,000+ words supported)`;
+            }
+        }
+
+        function renderVault() {
+            renderVaultCategoryPills();
+            const container = document.getElementById('vault-container');
+            if (!container) return;
+            const query = (document.getElementById('vault-search')?.value || '').toLowerCase().trim();
+
+            const filtered = (appState.vaultEntries || [])
+                .filter(item => activeVaultCategory === 'All' || item.category === activeVaultCategory)
+                .filter(item => !query ||
+                    (item.service || '').toLowerCase().includes(query) ||
+                    (item.username || '').toLowerCase().includes(query) ||
+                    (item.passkey || '').toLowerCase().includes(query) ||
+                    (item.dob || '').toLowerCase().includes(query) ||
+                    (item.notes || '').toLowerCase().includes(query)
+                )
+                .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ice glass-panel rounded-2xl">No matching accounts found. Tap "Add Login" to save your passwords & passkeys.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(acc => {
+                const isRevealed = showAllPasswords || revealedAccountIds.has(acc.id);
+                const maskedPw = '•'.repeat(Math.min((acc.password || '').length || 8, 14));
+                const siteHref = acc.url ? (acc.url.startsWith('http') ? acc.url : 'https://' + acc.url) : '';
+
+                return `
+                <div class="glass-panel ${acc.pinned ? 'border-cyan-400/50' : ''} rounded-2xl p-4 space-y-3 flex flex-col justify-between shadow-lg">
+                    <div class="space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">${escapeHtml(acc.category || 'Personal')}</span>
+                                    ${siteHref ? `<a href="${escapeHtml(siteHref)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/5 hover:bg-white/15 text-slate-200 border border-white/10 transition-colors"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[9px]"></i>Open Site</a>` : ''}
+                                </div>
+                                <h3 class="text-sm sm:text-base font-bold text-white mt-1 truncate">${escapeHtml(acc.service)}</h3>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="copyAllAccountDetails('${acc.id}')" title="Copy All Details" class="px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-[11px] font-semibold text-cyan-300 transition-colors">
+                                    Copy All
+                                </button>
+                                <button onclick="togglePinAccount('${acc.id}')" title="${acc.pinned ? 'Unpin' : 'Pin to top'}" class="p-1.5 rounded-lg ${acc.pinned ? 'text-cyan-300 bg-cyan-500/20' : 'text-ice hover:text-white hover:bg-white/10'} transition-colors">
+                                    <i class="fa-solid fa-thumbtack text-xs"></i>
+                                </button>
+                                <button onclick="openVaultModal('${acc.id}')" title="Edit" class="p-1.5 rounded-lg text-ice hover:text-white hover:bg-white/10 transition-colors">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteVaultEntry('${acc.id}')" title="Delete" class="p-1.5 rounded-lg text-ice hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div class="bg-slate-950/60 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-ice">Username / Email</div>
+                                    <div class="text-xs font-medium text-white truncate">${escapeHtml(acc.username)}</div>
+                                </div>
+                                <button onclick="copyAccountField('${acc.id}', 'username')" title="Copy Username" class="p-1.5 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-ice hover:text-cyan-300 shrink-0 transition-colors">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-950/60 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-ice">Password</div>
+                                    <div class="text-xs font-mono font-semibold text-cyan-200 truncate">${isRevealed ? escapeHtml(acc.password) : maskedPw}</div>
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="toggleSinglePassword('${acc.id}')" title="${isRevealed ? 'Hide' : 'Show'}" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-ice hover:text-white transition-colors">
+                                        <i class="fa-solid ${isRevealed ? 'fa-eye-slash' : 'fa-eye'} text-xs"></i>
+                                    </button>
+                                    <button onclick="copyAccountField('${acc.id}', 'password')" title="Copy Password" class="p-1.5 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-ice hover:text-cyan-300 transition-colors">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${acc.dob ? `
+                        <div class="bg-slate-950/50 border border-white/10 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
+                            <div class="text-xs text-slate-200"><span class="text-[10px] text-ice mr-1.5">DOB / Recovery:</span><strong class="font-semibold">${escapeHtml(acc.dob)}</strong></div>
+                            <button onclick="copyAccountField('${acc.id}', 'dob')" title="Copy DOB" class="p-1 rounded-lg text-ice hover:text-cyan-300 transition-colors">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>` : ''}
+
+                        ${acc.passkey ? `
+                        <div class="bg-cyan-950/30 border border-cyan-500/25 rounded-xl p-2.5 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-cyan-300"><i class="fa-solid fa-key mr-1"></i>Passkeys / 2FA Backup Codes</span>
+                                <button onclick="copyAccountField('${acc.id}', 'passkey')" class="text-[10px] font-semibold text-cyan-300 hover:underline">Copy All Keys</button>
+                            </div>
+                            <pre class="text-xs font-mono text-cyan-100 whitespace-pre-wrap break-all leading-relaxed max-h-32 overflow-y-auto custom-scrollbar">${escapeHtml(acc.passkey)}</pre>
+                        </div>` : ''}
+
+                        ${acc.notes ? `
+                        <div class="bg-slate-950/40 border border-white/5 rounded-xl p-2.5">
+                            <div class="text-[10px] font-semibold text-ice mb-0.5">Extra Details & Messages</div>
+                            <p class="text-xs text-slate-300 whitespace-pre-wrap break-words leading-relaxed max-h-36 overflow-y-auto custom-scrollbar">${escapeHtml(acc.notes)}</p>
+                        </div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function copyAccountField(id, field) {
+            const acc = (appState.vaultEntries || []).find(a => a.id === id);
+            if (!acc || !acc[field]) return;
+            const labels = { username: 'Username copied!', password: 'Password copied!', passkey: 'Passkeys copied!', dob: 'DOB copied!' };
+            copyText(acc[field], labels[field] || 'Copied!');
+        }
+
+        function copyAllAccountDetails(id) {
+            const acc = (appState.vaultEntries || []).find(a => a.id === id);
+            if (!acc) return;
+            const lines = [
+                `Service: ${acc.service}`,
+                `Username: ${acc.username}`,
+                `Password: ${acc.password}`,
+                acc.dob ? `DOB: ${acc.dob}` : '',
+                acc.url ? `URL: ${acc.url}` : '',
+                acc.passkey ? `Passkeys / Backup Codes:\n${acc.passkey}` : '',
+                acc.notes ? `Extra Details:\n${acc.notes}` : ''
+            ].filter(Boolean);
+            copyText(lines.join('\n'), `All details for ${acc.service} copied!`);
+        }
+
+        function openVaultModal(id = null) {
+            document.getElementById('vault-id').value = id || '';
+            if (id) {
+                const acc = (appState.vaultEntries || []).find(a => a.id === id);
+                if (!acc) return;
+                document.getElementById('vault-modal-title').textContent = 'Edit Account Login';
+                document.getElementById('vault-service').value = acc.service || '';
+                document.getElementById('vault-category').value = acc.category || 'Personal';
+                document.getElementById('vault-username').value = acc.username || '';
+                document.getElementById('vault-password').value = acc.password || '';
+                document.getElementById('vault-dob').value = acc.dob || '';
+                document.getElementById('vault-url').value = acc.url || '';
+                document.getElementById('vault-passkey').value = acc.passkey || '';
+                document.getElementById('vault-notes').value = acc.notes || '';
+            } else {
+                document.getElementById('vault-modal-title').textContent = 'Add Account Login';
+                document.getElementById('vault-service').value = '';
+                document.getElementById('vault-category').value = 'Personal';
+                document.getElementById('vault-username').value = '';
+                document.getElementById('vault-password').value = '';
+                document.getElementById('vault-dob').value = '';
+                document.getElementById('vault-url').value = '';
+                document.getElementById('vault-passkey').value = '';
+                document.getElementById('vault-notes').value = '';
+            }
+            updateVaultNotesCounter();
+            openModal('vault-modal');
+        }
+
+        function saveVaultEntry(e) {
+            e.preventDefault();
+            const id = document.getElementById('vault-id').value;
+            const existing = id ? (appState.vaultEntries || []).find(a => a.id === id) : null;
+            const entry = {
+                id: id || ('acc-' + Date.now()),
+                service: document.getElementById('vault-service').value.trim(),
+                category: document.getElementById('vault-category').value,
+                username: document.getElementById('vault-username').value.trim(),
+                password: document.getElementById('vault-password').value,
+                dob: document.getElementById('vault-dob').value.trim(),
+                url: document.getElementById('vault-url').value.trim(),
+                passkey: document.getElementById('vault-passkey').value.trim(),
+                notes: document.getElementById('vault-notes').value.trim(),
+                pinned: existing ? !!existing.pinned : false
+            };
+            if (!entry.service || !entry.username) return;
+
+            if (id) {
+                appState.vaultEntries = (appState.vaultEntries || []).map(a => a.id === id ? entry : a);
+            } else {
+                appState.vaultEntries = [entry, ...(appState.vaultEntries || [])];
+            }
+            closeModal('vault-modal');
+            saveState();
+            renderVault();
+            renderSummaryStrip();
+            showToast(id ? 'Account updated' : 'Account saved');
+        }
+
+        function togglePinAccount(id) {
+            appState.vaultEntries = (appState.vaultEntries || []).map(a => a.id === id ? { ...a, pinned: !a.pinned } : a);
+            saveState();
+            renderVault();
+        }
+
+        function deleteVaultEntry(id) {
+            appState.vaultEntries = (appState.vaultEntries || []).filter(a => a.id !== id);
+            saveState();
+            renderVault();
+            renderSummaryStrip();
+            showToast('Account removed');
+        }
+
+        function renderDocCategoryPills() {
+            const container = document.getElementById('doc-category-pills');
+            if (!container) return;
+            const cats = ['All', 'IDs & Cards', 'Study & Work', 'Personal'];
+            container.innerHTML = cats.map(cat => {
+                const active = activeDocCategory === cat;
+                return `<button onclick="setDocCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${active ? 'bg-purple-500 text-white font-bold' : 'glass-panel text-ice hover:text-white'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function setDocCategory(cat) {
+            activeDocCategory = cat;
+            renderDocCategoryPills();
+            renderProjects();
+        }
+
+        function handleDocFileSelect(e) {
+            const file = e.target.files?.[0];
+            const statusEl = document.getElementById('proj-file-status');
+            if (!file) return;
+            const maxBytes = 25 * 1024 * 1024;
+            if (file.size > maxBytes) {
+                if (statusEl) statusEl.textContent = 'File exceeds 25 MB limit.';
+                e.target.value = '';
+                return;
+            }
+            if (statusEl) statusEl.textContent = `Loading ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)...`;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                pendingAttachment = {
+                    name: file.name,
+                    type: file.type || 'application/octet-stream',
+                    data: ev.target.result
+                };
+                if (statusEl) statusEl.textContent = `Ready: ${file.name}`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderProjects() {
+            renderDocCategoryPills();
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+            const filtered = (appState.documents || [])
+                .filter(d => activeDocCategory === 'All' || d.category === activeDocCategory)
+                .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-ice glass-panel rounded-2xl">No documents in this category yet. Tap "Add Document" above.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(doc => {
+                const isImage = doc.attachmentData && doc.attachmentType && doc.attachmentType.startsWith('image/');
+                return `
+                <div class="glass-panel ${doc.pinned ? 'border-purple-400/50' : ''} rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/20">${escapeHtml(doc.category || 'Personal')}</span>
+                                <h3 class="text-sm font-bold text-white mt-1.5">${escapeHtml(doc.title)}</h3>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="togglePinDoc('${doc.id}')" title="${doc.pinned ? 'Unpin' : 'Pin to top'}" class="p-1.5 rounded-lg ${doc.pinned ? 'text-purple-300 bg-purple-500/20' : 'text-ice hover:text-white hover:bg-white/10'} transition-colors">
+                                    <i class="fa-solid fa-thumbtack text-xs"></i>
+                                </button>
+                                <button onclick="openProjectModal('${doc.id}')" title="Edit" class="p-1.5 rounded-lg text-ice hover:text-white hover:bg-white/10 transition-colors">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteDoc('${doc.id}')" title="Delete" class="p-1.5 rounded-lg text-ice hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        ${doc.description ? `<p class="text-xs text-ice mt-2 whitespace-pre-wrap leading-relaxed">${escapeHtml(doc.description)}</p>` : ''}
+                        ${isImage ? `<div class="mt-3 rounded-xl overflow-hidden border border-white/10 bg-slate-950/60 cursor-pointer" onclick="openAttachmentPreview('${doc.id}')"><img src="${doc.attachmentData}" alt="${escapeHtml(doc.title)}" class="w-full h-32 object-cover hover:scale-105 transition-transform"></div>` : ''}
+                        ${doc.attachmentName && !isImage ? `<button onclick="openAttachmentPreview('${doc.id}')" class="mt-3 w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/80 border border-white/10 hover:border-purple-400/40 text-xs text-purple-200 transition-colors"><span class="truncate"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>${escapeHtml(doc.attachmentName)}</span><span class="text-[10px] text-ice ml-2 shrink-0">Open</span></button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openProjectModal(id = null) {
+            pendingAttachment = null;
+            document.getElementById('proj-id').value = id || '';
+            document.getElementById('proj-file').value = '';
+            const statusEl = document.getElementById('proj-file-status');
+            if (statusEl) statusEl.textContent = '';
+
+            if (id) {
+                const doc = (appState.documents || []).find(d => d.id === id);
+                if (!doc) return;
+                document.getElementById('project-modal-title').textContent = 'Edit Document';
+                document.getElementById('proj-title').value = doc.title || '';
+                document.getElementById('proj-category').value = doc.category || 'Personal';
+                document.getElementById('proj-desc').value = doc.description || '';
+                if (doc.attachmentName && statusEl) {
+                    statusEl.textContent = `Current file: ${doc.attachmentName}`;
+                }
+            } else {
+                document.getElementById('project-modal-title').textContent = 'Add Document / Attachment';
+                document.getElementById('proj-title').value = '';
+                document.getElementById('proj-category').value = 'IDs & Cards';
+                document.getElementById('proj-desc').value = '';
+            }
+            openModal('project-modal');
+        }
+
+        async function saveProject(e) {
+            e.preventDefault();
+            const id = document.getElementById('proj-id').value;
+            const title = document.getElementById('proj-title').value.trim();
+            const category = document.getElementById('proj-category').value;
+            const description = document.getElementById('proj-desc').value.trim();
+            if (!title) return;
+
+            const existing = id ? (appState.documents || []).find(d => d.id === id) : null;
+            const newId = id || ('doc-' + Date.now());
+
+            const updated = {
+                id: newId,
+                title,
+                category,
+                description,
+                pinned: existing ? !!existing.pinned : false,
+                attachmentName: pendingAttachment ? pendingAttachment.name : (existing ? existing.attachmentName : ''),
+                attachmentType: pendingAttachment ? pendingAttachment.type : (existing ? existing.attachmentType : ''),
+                attachmentData: pendingAttachment ? pendingAttachment.data : (existing ? existing.attachmentData : '')
+            };
+
+            if (pendingAttachment) {
+                await saveAttachmentToIDB(newId, pendingAttachment);
+            }
+
+            if (id) {
+                appState.documents = (appState.documents || []).map(d => d.id === id ? updated : d);
+            } else {
+                appState.documents = [updated, ...(appState.documents || [])];
+            }
+
+            closeModal('project-modal');
+            saveState();
+            renderProjects();
+            renderSummaryStrip();
+            showToast(id ? 'Document updated' : 'Document saved');
+        }
+
+        function togglePinDoc(id) {
+            appState.documents = (appState.documents || []).map(d => d.id === id ? { ...d, pinned: !d.pinned } : d);
+            saveState();
+            renderProjects();
+            renderSummaryStrip();
+        }
+
+        function deleteDoc(id) {
+            appState.documents = (appState.documents || []).filter(d => d.id !== id);
+            deleteAttachmentFromIDB(id);
+            saveState();
+            renderProjects();
+            renderSummaryStrip();
+            showToast('Document removed');
+        }
+
+        function openAttachmentPreview(id) {
+            const doc = (appState.documents || []).find(d => d.id === id);
+            if (!doc || !doc.attachmentData) {
+                return showToast('Attachment data not available on this device');
+            }
+            document.getElementById('preview-modal-title').textContent = doc.attachmentName || doc.title;
+            const dlBtn = document.getElementById('preview-download-btn');
+            dlBtn.href = doc.attachmentData;
+            dlBtn.download = doc.attachmentName || 'attachment';
+
+            const body = document.getElementById('preview-modal-body');
+            if (doc.attachmentType && doc.attachmentType.startsWith('image/')) {
+                body.innerHTML = `<img src="${doc.attachmentData}" alt="${escapeHtml(doc.title)}" class="max-h-[65vh] w-auto rounded-xl object-contain">`;
+            } else if (doc.attachmentType === 'application/pdf') {
+                body.innerHTML = `<iframe src="${doc.attachmentData}" class="w-full h-[65vh] rounded-xl"></iframe>`;
+            } else {
+                body.innerHTML = `<div class="text-center py-10 space-y-2"><i class="fa-solid fa-file text-3xl text-purple-300"></i><p class="text-sm text-white font-medium">${escapeHtml(doc.attachmentName)}</p><p class="text-xs text-ice">Tap Download above to open this file.</p></div>`;
+            }
+            openModal('preview-modal');
+        }
+
+        function renderNotes() {
+            const tabsBar = document.getElementById('note-tabs-bar');
+            const textarea = document.getElementById('notes-textarea');
+            const tabs = Object.keys(appState.noteTabs || { Personal: '', Work: '', Ideas: '' });
+            const activeTab = appState.activeNoteTab && tabs.includes(appState.activeNoteTab) ? appState.activeNoteTab : tabs[0];
+            appState.activeNoteTab = activeTab;
+
+            if (tabsBar) {
+                tabsBar.innerHTML = tabs.map(t => {
+                    const isAct = t === activeTab;
+                    return `<button onclick="switchNoteTab('${t}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${isAct ? 'bg-emerald-500 text-slate-950 font-bold' : 'text-ice hover:text-white'}">${t}</button>`;
+                }).join('');
+            }
+            if (textarea) {
+                textarea.value = appState.noteTabs[activeTab] || '';
+            }
+            renderDetectedNoteLinks();
+        }
+
+        function switchNoteTab(tabName) {
+            appState.activeNoteTab = tabName;
+            saveState(true);
+            renderNotes();
+        }
+
+        function handleNoteInput() {
+            const textarea = document.getElementById('notes-textarea');
+            if (!textarea) return;
+            appState.noteTabs[appState.activeNoteTab || 'Personal'] = textarea.value;
+            saveState();
+            renderDetectedNoteLinks();
+        }
+
+        function insertNoteTimestamp() {
+            const textarea = document.getElementById('notes-textarea');
+            if (!textarea) return;
+            const stamp = `[${new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}] `;
+            const start = textarea.selectionStart || 0;
+            const val = textarea.value;
+            textarea.value = val.slice(0, start) + stamp + val.slice(start);
+            handleNoteInput();
+            textarea.focus();
+        }
+
+        function copyNotes() {
+            const text = appState.noteTabs[appState.activeNoteTab || 'Personal'] || '';
+            copyText(text, 'Notes copied!');
+        }
+
+        function renderDetectedNoteLinks() {
+            const container = document.getElementById('note-detected-links');
+            if (!container) return;
+            const text = appState.noteTabs[appState.activeNoteTab || 'Personal'] || '';
+            const urls = [...new Set(text.match(/https?:\/\/[^\s]+/g) || [])];
+            if (!urls.length) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = urls.map(u => `
+                <a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[11px] text-emerald-200 max-w-full truncate">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    <span class="truncate">${escapeHtml(u)}</span>
+                </a>
+            `).join('');
+        }
+
+        function openGlobalSearch() {
+            const input = document.getElementById('global-search-input');
+            if (input) input.value = '';
+            runGlobalSearch();
+            openModal('search-modal');
+            setTimeout(() => input?.focus(), 60);
+        }
+
+        function runGlobalSearch() {
+            const q = (document.getElementById('global-search-input')?.value || '').toLowerCase().trim();
+            const resultsEl = document.getElementById('global-search-results');
+            if (!resultsEl) return;
+
+            const hits = [];
+            (appState.vaultEntries || []).forEach(acc => {
+                if (!q || (acc.service + ' ' + acc.username + ' ' + (acc.passkey || '') + ' ' + (acc.notes || '')).toLowerCase().includes(q)) {
+                    hits.push({
+                        type: 'Login',
+                        icon: 'fa-key text-cyan-300',
+                        title: acc.service,
+                        sub: acc.username,
+                        action: () => { closeModal('search-modal'); copyAccountField(acc.id, 'password'); }
+                    });
+                }
+            });
+            (appState.documents || []).forEach(doc => {
+                if (!q || (doc.title + ' ' + (doc.description || '')).toLowerCase().includes(q)) {
+                    hits.push({
+                        type: 'Doc',
+                        icon: 'fa-folder-open text-purple-300',
+                        title: doc.title,
+                        sub: doc.category,
+                        action: () => { closeModal('search-modal'); document.getElementById('section-docs')?.scrollIntoView({ behavior: 'smooth' }); }
+                    });
+                }
+            });
+            (appState.shortcuts || []).forEach(sc => {
+                if (!q || (sc.name + ' ' + sc.url).toLowerCase().includes(q)) {
+                    hits.push({
+                        type: 'Link',
+                        icon: 'fa-compass text-amber-300',
+                        title: sc.name,
+                        sub: sc.url,
+                        action: () => { closeModal('search-modal'); window.open(sc.url.startsWith('http') ? sc.url : 'https://' + sc.url, '_blank'); }
+                    });
+                }
+            });
+            Object.entries(appState.noteTabs || {}).forEach(([tab, body]) => {
+                if (q && body.toLowerCase().includes(q)) {
+                    hits.push({
+                        type: 'Note (' + tab + ')',
+                        icon: 'fa-note-sticky text-emerald-300',
+                        title: tab + ' Notes',
+                        sub: body.slice(0, 70),
+                        action: () => { closeModal('search-modal'); switchNoteTab(tab); document.getElementById('section-notes')?.scrollIntoView({ behavior: 'smooth' }); }
+                    });
+                }
+            });
+
+            window._searchHits = hits.slice(0, 15);
+            if (!window._searchHits.length) {
+                resultsEl.innerHTML = `<div class="text-center py-6 text-xs text-ice">No matching items found.</div>`;
+                return;
+            }
+            resultsEl.innerHTML = window._searchHits.map((h, idx) => `
+                <button onclick="window._searchHits[${idx}].action()" class="w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 flex items-center justify-between gap-3 transition-colors">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="fa-solid ${h.icon} text-xs shrink-0"></i>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-white truncate">${escapeHtml(h.title)}</div>
+                            <div class="text-[11px] text-ice truncate">${escapeHtml(h.sub)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 shrink-0">${escapeHtml(h.type)}</span>
+                </button>
+            `).join('');
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `twilight-immortals-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported');
+        }
+
+        function importBackup(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    appState = {
+                        ...structuredClone(DEFAULT_DATA),
+                        ...data,
+                        profile: { ...DEFAULT_DATA.profile, ...(data.profile || {}) },
+                        noteTabs: { ...DEFAULT_DATA.noteTabs, ...(data.noteTabs || {}) }
+                    };
+                    saveState();
+                    renderAll();
+                    showToast('Backup imported successfully');
+                } catch (err) {
+                    showToast('Invalid JSON backup file');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function setupPWAManifest() {
+            try {
+                const manifest = {
+                    name: 'Twilight Immortals Place',
+                    short_name: 'Twilight Hub',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0b1021',
+                    theme_color: '#0b1021',
+                    icons: [{ src: appState.profile?.emblem || 'https://placehold.co/192x192/1e293b/38bdf8?text=TIP', sizes: '192x192', type: 'image/png' }]
+                };
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+                document.head.appendChild(link);
+            } catch (e) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt = null;
+            } else {
+                showToast('Tap Browser Menu → "Add to Home Screen" to install');
+            }
+        }
+
+        function renderAll() {
+            if (!document.body) return;
+            renderProfile();
+            renderSummaryStrip();
+            renderShortcuts();
+            renderVault();
+            renderProjects();
+            renderNotes();
+        }
+
+        function initAppUI() {
+            setupPWAManifest();
+            renderAll();
+            hydrateAttachmentsFromIDB();
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    openGlobalSearch();
+                } else if (e.key === 'Escape') {
+                    ['vault-modal', 'project-modal', 'shortcut-modal', 'search-modal', 'sync-modal', 'profile-modal', 'preview-modal'].forEach(closeModal);
+                }
+            });
+
+            window.addEventListener('scroll', () => {
+                const btn = document.getElementById('back-to-top-btn');
+                if (!btn) return;
+                if (window.scrollY > 320) btn.classList.remove('hidden');
+                else btn.classList.add('hidden');
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAppUI);
+        } else {
+            initAppUI();
+        }
+    </script>
+</body>
+</html>
